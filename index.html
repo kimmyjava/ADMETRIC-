@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdMetrics Pro — Marketing Intelligence Suite</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f4f0;
+        --white: #ffffff;
+        --surface: #fafaf8;
+        --surface2: #f0ede8;
+        --border: #e4e0d8;
+        --border2: #d4cfc5;
+        --ink: #1a1814;
+        --ink2: #4a4540;
+        --ink3: #8a8278;
+        --orange: #e85d04;
+        --orange2: #f48c06;
+        --orange-light: #fff3e8;
+        --orange-dim: rgba(232, 93, 4, 0.08);
+        --orange-glow: rgba(232, 93, 4, 0.15);
+        --green: #2d6a4f;
+        --green-light: #e8f5ee;
+        --red: #c1121f;
+        --red-light: #fde8ea;
+        --blue: #1d4ed8;
+        --blue-light: #eff6ff;
+        --yellow: #b45309;
+        --yellow-light: #fef3c7;
+        --shadow-sm: 0 1px 4px rgba(26, 24, 20, 0.06);
+        --shadow: 0 4px 20px rgba(26, 24, 20, 0.08);
+        --shadow-lg: 0 12px 40px rgba(26, 24, 20, 0.12);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 3px;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 0 24px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: var(--shadow-sm);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, var(--orange), var(--orange2));
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        box-shadow: 0 2px 8px var(--orange-glow);
+        flex-shrink: 0;
+      }
+      .logo-name {
+        font-family: 'Fraunces', serif;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        color: var(--ink);
+      }
+      .logo-name span {
+        color: var(--orange);
+      }
+      .logo-tag {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink3);
+        padding: 3px 8px;
+        background: var(--surface2);
+        border-radius: 99px;
+        display: none;
+      }
+      @media (min-width: 480px) {
+        .logo-tag {
+          display: block;
+        }
+      }
+      .header-live {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--orange);
+        background: var(--orange-light);
+        border: 1px solid rgba(232, 93, 4, 0.2);
+        border-radius: 99px;
+        padding: 5px 12px;
+      }
+      .pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--orange);
+        animation: pulse 2s infinite;
+        flex-shrink: 0;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          box-shadow: 0 0 0 0 var(--orange-glow);
+        }
+        50% {
+          opacity: 0.7;
+          box-shadow: 0 0 0 5px rgba(232, 93, 4, 0);
+        }
+      }
+
+      /* ── TABS ── */
+      .tab-wrap {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 0 20px;
+      }
+      .tabs {
+        display: flex;
+        gap: 0;
+      }
+      .tab {
+        flex: 1;
+        padding: 14px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink3);
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .tab:hover {
+        color: var(--ink2);
+      }
+      .tab.active {
+        color: var(--orange);
+        border-bottom-color: var(--orange);
+      }
+      .tab-icon {
+        font-size: 15px;
+      }
+
+      /* 2x2 grid on mobile */
+      @media (max-width: 640px) {
+        .tab-wrap {
+          padding: 12px 14px;
+          border-bottom: 1px solid var(--border);
+        }
+        .tabs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .tab {
+          border: 1.5px solid var(--border);
+          border-radius: 12px;
+          padding: 12px 8px;
+          font-size: 12px;
+          font-weight: 700;
+          margin-bottom: 0;
+          background: var(--surface);
+          flex-direction: column;
+          gap: 4px;
+          line-height: 1.3;
+          text-align: center;
+        }
+        .tab-icon {
+          font-size: 20px;
+        }
+        .tab:hover {
+          background: var(--surface2);
+          border-color: var(--border2);
+        }
+        .tab.active {
+          background: var(--orange-light);
+          border-color: var(--orange);
+          color: var(--orange);
+        }
+      }
+
+      /* ── CONTAINER ── */
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 20px 80px;
+      }
+      @media (max-width: 480px) {
+        .container {
+          padding: 20px 14px 80px;
+        }
+      }
+
+      .page {
+        display: none;
+        animation: fadeUp 0.3s ease both;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ── PAGE HEADER ── */
+      .page-head {
+        margin-bottom: 24px;
+      }
+      .page-title {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        font-weight: 900;
+        letter-spacing: -1px;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+      .page-title span {
+        color: var(--orange);
+      }
+      .page-desc {
+        font-size: 14px;
+        color: var(--ink3);
+      }
+
+      /* ── GRID ── */
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .g4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 860px) {
+        .g2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .g3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .g4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 360px) {
+        .g3,
+        .g4 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ── CARDS ── */
+      .card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: var(--shadow-sm);
+      }
+      @media (max-width: 480px) {
+        .card {
+          padding: 18px 16px;
+        }
+      }
+      .card-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--ink3);
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 18px;
+      }
+
+      /* ── FIELDS ── */
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink2);
+        letter-spacing: 0.3px;
+        margin-bottom: 6px;
+      }
+      .fv {
+        color: var(--orange);
+        font-size: 12px;
+      }
+      .iw {
+        position: relative;
+      }
+      .ip,
+      .is {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 13px;
+        color: var(--ink3);
+        pointer-events: none;
+        font-weight: 500;
+      }
+      .ip {
+        left: 12px;
+      }
+      .is {
+        right: 12px;
+      }
+      input[type='number'],
+      input[type='text'],
+      select {
+        width: 100%;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 12px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        -moz-appearance: textfield;
+      }
+      input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
+      input[type='number']:focus,
+      input[type='text']:focus,
+      select:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px var(--orange-dim);
+        background: var(--white);
+      }
+      input::placeholder {
+        color: var(--ink3);
+      }
+      .hp input {
+        padding-left: 26px;
+      }
+      .hs input {
+        padding-right: 28px;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 4px;
+        background: var(--border2);
+        border: none;
+        padding: 0;
+        accent-color: var(--orange);
+        cursor: pointer;
+        margin-top: 6px;
+        border-radius: 2px;
+      }
+      .slider-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: var(--ink3);
+        margin-top: 5px;
+      }
+      select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%238a8278' d='M5 7L0 2h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 30px;
+      }
+      select option {
+        background: var(--white);
+      }
+
+      /* ── BUTTON ── */
+      .btn {
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(135deg, var(--orange), var(--orange2));
+        border: none;
+        border-radius: 10px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: white;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        box-shadow: 0 2px 12px var(--orange-glow);
+      }
+      .btn:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px var(--orange-glow);
+      }
+      .btn:active {
+        transform: none;
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* ── RESULTS ── */
+      .results {
+        display: none;
+        animation: fadeUp 0.35s ease both;
+      }
+      .results.show {
+        display: block;
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--orange) 0%,
+          var(--orange2) 100%
+        );
+        border-radius: 16px;
+        padding: 28px;
+        text-align: center;
+        margin-bottom: 16px;
+        position: relative;
+        overflow: hidden;
+        color: white;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 160px;
+        height: 160px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        bottom: -30px;
+        left: -30px;
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+      }
+      .hero-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.8;
+        margin-bottom: 10px;
+      }
+      .hero-value {
+        font-family: 'Fraunces', serif;
+        font-size: clamp(2.4rem, 7vw, 3.5rem);
+        font-weight: 900;
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .hero-sub {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+
+      /* METRIC CARDS */
+      .metric {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .metric:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+      .m-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink3);
+        margin-bottom: 8px;
+      }
+      .m-value {
+        font-family: 'Fraunces', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--ink);
+      }
+      .m-sub {
+        font-size: 11px;
+        color: var(--ink3);
+        margin-top: 4px;
+      }
+      .m-value.orange {
+        color: var(--orange);
+      }
+      .m-value.green {
+        color: var(--green);
+      }
+      .m-value.red {
+        color: var(--red);
+      }
+      .m-value.blue {
+        color: var(--blue);
+      }
+      .m-value.yellow {
+        color: var(--yellow);
+      }
+
+      /* COLORED METRIC TOPS */
+      .metric.t-orange {
+        border-top: 3px solid var(--orange);
+      }
+      .metric.t-green {
+        border-top: 3px solid var(--green);
+      }
+      .metric.t-red {
+        border-top: 3px solid var(--red);
+      }
+      .metric.t-blue {
+        border-top: 3px solid var(--blue);
+      }
+      .metric.t-yellow {
+        border-top: 3px solid var(--yellow);
+      }
+
+      /* PROGRESS */
+      .prog {
+        margin: 14px 0;
+      }
+      .prog-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--ink3);
+        margin-bottom: 7px;
+        font-weight: 500;
+      }
+      .prog-track {
+        height: 6px;
+        background: var(--surface2);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .prog-fill {
+        height: 100%;
+        border-radius: 99px;
+        transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .pf-orange {
+        background: linear-gradient(90deg, var(--orange), var(--orange2));
+      }
+      .pf-green {
+        background: linear-gradient(90deg, var(--green), #40916c);
+      }
+      .pf-red {
+        background: var(--red);
+      }
+      .pf-blue {
+        background: var(--blue);
+      }
+
+      /* VERDICT */
+      .verdict {
+        border-radius: 12px;
+        padding: 14px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .verdict.good {
+        background: var(--green-light);
+        color: var(--green);
+        border: 1px solid rgba(45, 106, 79, 0.2);
+      }
+      .verdict.warn {
+        background: var(--yellow-light);
+        color: var(--yellow);
+        border: 1px solid rgba(180, 83, 9, 0.2);
+      }
+      .verdict.bad {
+        background: var(--red-light);
+        color: var(--red);
+        border: 1px solid rgba(193, 18, 31, 0.2);
+      }
+      .verdict-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      /* INSIGHT */
+      .insight {
+        display: flex;
+        gap: 11px;
+        background: var(--orange-light);
+        border: 1px solid rgba(232, 93, 4, 0.15);
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 13px;
+        color: var(--ink2);
+        line-height: 1.6;
+        margin: 14px 0;
+      }
+      .insight-icon {
+        font-size: 16px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      /* TABLE */
+      .table-wrap {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        margin-top: 14px;
+      }
+      .t-head {
+        display: grid;
+        background: var(--surface2);
+        padding: 10px 14px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+      .t-row {
+        display: grid;
+        padding: 10px 14px;
+        font-size: 12px;
+        border-top: 1px solid var(--border);
+        color: var(--ink2);
+        transition: background 0.1s;
+      }
+      .t-row:hover {
+        background: var(--surface);
+      }
+      .c5 {
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+      }
+      .c4 {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+      .c3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      @media (max-width: 500px) {
+        .c5,
+        .c4 {
+          grid-template-columns: 1fr 1fr;
+          font-size: 11px;
+        }
+        .c5 span:nth-child(n + 4),
+        .c4 span:nth-child(n + 3) {
+          display: none;
+        }
+      }
+
+      /* FUNNEL */
+      .funnel {
+        margin: 14px 0;
+      }
+      .f-stage {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .f-bar-wrap {
+        flex: 1;
+        height: 30px;
+        background: var(--surface2);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .f-bar {
+        height: 100%;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 10px;
+        transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .f-bar span {
+        font-size: 11px;
+        font-weight: 700;
+        color: white;
+      }
+      .f-name {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink3);
+        width: 80px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .f-count {
+        font-size: 11px;
+        color: var(--ink3);
+        width: 65px;
+        flex-shrink: 0;
+        font-weight: 500;
+      }
+
+      /* AI SETUP CARD */
+      .ai-setup {
+        background: linear-gradient(135deg, #fff8f3, #fff3e8);
+        border: 1.5px solid rgba(232, 93, 4, 0.2);
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+      .ai-setup-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--orange);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(232, 93, 4, 0.15);
+      }
+      .key-links {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .key-link {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--orange);
+        background: white;
+        border: 1px solid rgba(232, 93, 4, 0.25);
+        border-radius: 8px;
+        padding: 6px 12px;
+        text-decoration: none;
+        transition: all 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .key-link:hover {
+        background: var(--orange);
+        color: white;
+      }
+      .key-link.secondary {
+        color: var(--ink3);
+        border-color: var(--border);
+      }
+      .key-link.secondary:hover {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+
+      /* COPY VARIANTS */
+      .copy-variants {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 4px;
+      }
+      .copy-variant {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        position: relative;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow 0.15s;
+      }
+      .copy-variant:hover {
+        box-shadow: var(--shadow);
+      }
+      .cv-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cv-text {
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--ink2);
+      }
+      .cv-copy {
+        margin-top: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink3);
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 5px 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .cv-copy:hover {
+        color: var(--orange);
+        border-color: var(--orange);
+        background: var(--orange-light);
+      }
+
+      /* LOADING / ERROR */
+      .loading-box {
+        text-align: center;
+        padding: 48px 20px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        display: none;
+      }
+      .spinner {
+        font-size: 36px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink2);
+        margin-bottom: 4px;
+      }
+      .loading-model {
+        font-size: 12px;
+        color: var(--ink3);
+      }
+      .error-box {
+        background: var(--red-light);
+        border: 1px solid rgba(193, 18, 31, 0.2);
+        border-radius: 12px;
+        padding: 18px;
+        display: none;
+      }
+      .error-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--red);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .error-msg {
+        font-size: 13px;
+        color: var(--ink2);
+        margin-bottom: 6px;
+      }
+      .error-hint {
+        font-size: 12px;
+        color: var(--ink3);
+      }
+
+      /* MOBILE RESPONSIVE EXTRAS */
+      .provider-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 540px) {
+        .provider-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero {
+          padding: 20px 16px;
+        }
+        .metric {
+          padding: 12px 14px;
+        }
+        .m-value {
+          font-size: 1.2rem;
+        }
+        .ai-setup {
+          padding: 16px;
+        }
+        .key-links {
+          gap: 6px;
+        }
+        .key-link {
+          font-size: 10px;
+          padding: 5px 10px;
+        }
+        .page-title {
+          font-size: 1.5rem;
+        }
+        .copy-variant {
+          padding: 14px;
+        }
+        .cv-text {
+          font-size: 13px;
+        }
+        .tab {
+          padding: 12px 14px;
+          font-size: 12px;
+        }
+        .verdict {
+          padding: 12px 14px;
+          font-size: 12px;
+        }
+        .insight {
+          padding: 12px;
+          font-size: 12px;
+        }
+        .t-head,
+        .t-row {
+          font-size: 11px;
+          padding: 9px 10px;
+        }
+      }
+      @media (max-width: 400px) {
+        .g4 {
+          grid-template-columns: 1fr 1fr;
+        }
+        header {
+          padding: 0 14px;
+        }
+        .logo-name {
+          font-size: 17px;
+        }
+        .hero-value {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-name">Ad<span>Metrics</span></div>
+        <div class="logo-tag">Pro Suite</div>
+      </div>
+      <div class="header-live">
+        <div class="pulse"></div>
+        Live Tool
+      </div>
+    </header>
+
+    <div class="tab-wrap">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('roi',this)">
+          <span class="tab-icon">📊</span><span>ROI Calculator</span>
+        </button>
+        <button class="tab" onclick="showTab('funnel',this)">
+          <span class="tab-icon">🔍</span><span>Funnel Analyzer</span>
+        </button>
+        <button class="tab" onclick="showTab('copy',this)">
+          <span class="tab-icon">✍️</span><span>AI Copy Gen</span>
+        </button>
+        <button class="tab" onclick="showTab('budget',this)">
+          <span class="tab-icon">💰</span><span>Budget Planner</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- ══ ROI ══ -->
+      <div class="page active" id="page-roi">
+        <div class="page-head">
+          <div class="page-title">Campaign <span>ROI</span> Calculator</div>
+          <div class="page-desc">
+            Calculate true return on ad spend, profit margins, and campaign
+            efficiency.
+          </div>
+        </div>
+        <div class="g2">
+          <div>
+            <div class="card" style="margin-bottom: 16px">
+              <div class="card-label">Ad Spend & Revenue</div>
+              <div class="field">
+                <label>Total Ad Spend</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="roi-spend" value="5000" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Total Revenue Generated</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="roi-revenue" value="18000" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Cost of Goods (COGS)</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="roi-cogs" value="6000" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Other Expenses</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="roi-expenses" value="500" />
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-label">Campaign Metrics</div>
+              <div class="field">
+                <label>Total Impressions</label
+                ><input type="number" id="roi-impressions" value="250000" />
+              </div>
+              <div class="field">
+                <label>Total Clicks</label
+                ><input type="number" id="roi-clicks" value="4500" />
+              </div>
+              <div class="field">
+                <label>Total Conversions</label
+                ><input type="number" id="roi-conversions" value="180" />
+              </div>
+              <button class="btn" onclick="calcROI()">
+                📊 Analyze Campaign
+              </button>
+            </div>
+          </div>
+          <div class="results show" id="roi-results">
+            <div class="hero">
+              <div class="hero-label">Return on Ad Spend (ROAS)</div>
+              <div class="hero-value" id="roi-roas">3.6x</div>
+              <div class="hero-sub">for every $1 spent on ads</div>
+            </div>
+            <div class="g2" style="gap: 12px; margin-bottom: 12px">
+              <div class="metric t-orange">
+                <div class="m-label">Net ROI</div>
+                <div class="m-value orange" id="roi-roi">130%</div>
+                <div class="m-sub" id="roi-profit-sub">$6,500 profit</div>
+              </div>
+              <div class="metric t-green">
+                <div class="m-label">Net Profit</div>
+                <div class="m-value green" id="roi-profit">$6,500</div>
+                <div class="m-sub">after all costs</div>
+              </div>
+            </div>
+            <div class="g4" style="margin-bottom: 14px">
+              <div class="metric t-blue">
+                <div class="m-label">CPC</div>
+                <div class="m-value blue" id="roi-cpc">$1.11</div>
+                <div class="m-sub">per click</div>
+              </div>
+              <div class="metric t-yellow">
+                <div class="m-label">CPA</div>
+                <div class="m-value yellow" id="roi-cpa">$27.78</div>
+                <div class="m-sub">per conversion</div>
+              </div>
+              <div class="metric t-orange">
+                <div class="m-label">CTR</div>
+                <div class="m-value orange" id="roi-ctr">1.80%</div>
+                <div class="m-sub">click rate</div>
+              </div>
+              <div class="metric t-green">
+                <div class="m-label">CVR</div>
+                <div class="m-value green" id="roi-cvr">4.00%</div>
+                <div class="m-sub">conv. rate</div>
+              </div>
+            </div>
+            <div id="roi-verdict"></div>
+            <div class="insight">
+              <span class="insight-icon">💡</span><span id="roi-insight"></span>
+            </div>
+            <div class="prog">
+              <div class="prog-head">
+                <span>Ad Spend % of Revenue</span><span id="roi-spct"></span>
+              </div>
+              <div class="prog-track">
+                <div
+                  class="prog-fill pf-orange"
+                  id="roi-bar"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ FUNNEL ══ -->
+      <div class="page" id="page-funnel">
+        <div class="page-head">
+          <div class="page-title">Conversion <span>Funnel</span> Analyzer</div>
+          <div class="page-desc">
+            Find where you're losing customers and fix the biggest leak.
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="card-label">Funnel Stages</div>
+            <div class="field">
+              <label>Impressions / Reach</label
+              ><input type="number" id="f-impressions" value="100000" />
+            </div>
+            <div class="field">
+              <label>Landing Page Visits</label
+              ><input type="number" id="f-visits" value="8000" />
+            </div>
+            <div class="field">
+              <label>Leads / Sign-ups</label
+              ><input type="number" id="f-leads" value="1200" />
+            </div>
+            <div class="field">
+              <label>Qualified Prospects</label
+              ><input type="number" id="f-prospects" value="400" />
+            </div>
+            <div class="field">
+              <label>Customers (Converted)</label
+              ><input type="number" id="f-customers" value="80" />
+            </div>
+            <div class="field">
+              <label>Average Order Value</label>
+              <div class="iw hp">
+                <span class="ip">$</span
+                ><input type="number" id="f-aov" value="150" />
+              </div>
+            </div>
+            <button class="btn" onclick="calcFunnel()">
+              🔍 Analyze Funnel
+            </button>
+          </div>
+          <div class="results" id="funnel-results">
+            <div class="hero">
+              <div class="hero-label">Overall Conversion Rate</div>
+              <div class="hero-value" id="f-cvr">0.08%</div>
+              <div class="hero-sub">impressions → paying customers</div>
+            </div>
+            <div class="g3" style="margin-bottom: 14px">
+              <div class="metric t-orange">
+                <div class="m-label">Revenue</div>
+                <div class="m-value orange" id="f-revenue">$0</div>
+              </div>
+              <div class="metric t-red">
+                <div class="m-label">Revenue Lost</div>
+                <div class="m-value red" id="f-lost">$0</div>
+                <div class="m-sub">from drop-offs</div>
+              </div>
+              <div class="metric t-yellow">
+                <div class="m-label">Biggest Drop</div>
+                <div class="m-value yellow" style="font-size: 1rem" id="f-drop">
+                  —
+                </div>
+              </div>
+            </div>
+            <div class="funnel" id="funnel-viz"></div>
+            <div class="insight">
+              <span class="insight-icon">🔍</span><span id="f-insight"></span>
+            </div>
+            <div class="table-wrap">
+              <div class="t-head c5">
+                <span>Stage</span><span>Count</span><span>Drop %</span
+                ><span>Conv %</span><span>Status</span>
+              </div>
+              <div id="f-table"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ AI COPY ══ -->
+      <div class="page" id="page-copy">
+        <div class="page-head">
+          <div class="page-title">AI Ad Copy <span>Generator</span></div>
+          <div class="page-desc">
+            Real AI — powered by open source LLMs via Groq, OpenRouter & Hugging
+            Face. Free to use.
+          </div>
+        </div>
+        <div class="ai-setup">
+          <div class="ai-setup-title">🔑 Connect Your Free AI Provider</div>
+          <div class="provider-grid">
+            <div class="field" style="margin-bottom: 0">
+              <label>AI Provider</label>
+              <select id="ai-provider" onchange="updateProvider()">
+                <option value="groq">⚡ Groq — Llama 3 (Fastest, Free)</option>
+                <option value="openrouter">
+                  🌐 OpenRouter — Multi-model (Free Tier)
+                </option>
+                <option value="huggingface">
+                  🤗 Hugging Face — Open Source (Free)
+                </option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom: 0">
+              <label
+                >Model
+                <span class="fv" id="model-hint">llama-3.3-70b</span></label
+              >
+              <select id="ai-model"></select>
+            </div>
+          </div>
+          <div class="field" style="margin-top: 14px; margin-bottom: 0">
+            <label
+              >API Key
+              <span class="fv" id="key-hint"
+                >Get free at console.groq.com</span
+              ></label
+            >
+            <div style="display: flex; gap: 8px; align-items: center">
+              <input
+                type="password"
+                id="api-key"
+                placeholder="Paste your free API key here..."
+                style="flex: 1"
+              />
+              <button
+                onclick="toggleKey(this)"
+                style="
+                  flex-shrink: 0;
+                  padding: 11px 14px;
+                  background: var(--surface2);
+                  border: 1.5px solid var(--border);
+                  border-radius: 10px;
+                  cursor: pointer;
+                  font-size: 14px;
+                  line-height: 1;
+                "
+                title="Show/hide key"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+          <div class="key-links">
+            <a
+              id="primary-link"
+              href="https://console.groq.com"
+              target="_blank"
+              class="key-link"
+              >🔑 Get Free Groq Key</a
+            >
+            <a
+              href="https://openrouter.ai/keys"
+              target="_blank"
+              class="key-link secondary"
+              >OpenRouter</a
+            >
+            <a
+              href="https://huggingface.co/settings/tokens"
+              target="_blank"
+              class="key-link secondary"
+              >HuggingFace</a
+            >
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="card-label">Campaign Details</div>
+            <div class="field">
+              <label>Product / Service</label
+              ><input type="text" id="copy-product" value="Premium Dog Food" />
+            </div>
+            <div class="field">
+              <label>Target Audience</label
+              ><input
+                type="text"
+                id="copy-audience"
+                value="Dog owners aged 25-45"
+              />
+            </div>
+            <div class="field">
+              <label>Key Benefit</label
+              ><input
+                type="text"
+                id="copy-benefit"
+                value="100% natural ingredients"
+              />
+            </div>
+            <div class="field">
+              <label>Offer / CTA</label
+              ><input
+                type="text"
+                id="copy-offer"
+                value="Get 20% off first order"
+              />
+            </div>
+            <div class="field">
+              <label>Tone</label>
+              <select id="copy-tone">
+                <option value="urgent and direct">Urgent & Direct</option>
+                <option value="friendly and warm">Friendly & Warm</option>
+                <option value="professional and trustworthy">
+                  Professional
+                </option>
+                <option value="playful and fun">Playful & Fun</option>
+                <option value="luxury and premium">Luxury & Premium</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Platform</label>
+              <select id="copy-platform">
+                <option value="Facebook/Instagram ads">
+                  Facebook / Instagram
+                </option>
+                <option value="Google Ads (headlines, max 30 chars each)">
+                  Google Ads
+                </option>
+                <option value="TikTok (casual Gen Z style)">TikTok</option>
+                <option value="Email subject lines">Email Subject Lines</option>
+                <option value="YouTube pre-roll (hook in first 5 seconds)">
+                  YouTube Pre-roll
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Variations</label>
+              <select id="copy-count">
+                <option value="2">2 Variations</option>
+                <option value="3" selected>3 Variations</option>
+                <option value="4">4 Variations</option>
+              </select>
+            </div>
+            <button class="btn" id="copy-btn" onclick="generateCopy()">
+              ⚡ Generate with AI
+            </button>
+          </div>
+          <div>
+            <div class="results" id="copy-results">
+              <div
+                style="
+                  font-size: 10px;
+                  font-weight: 700;
+                  letter-spacing: 2px;
+                  text-transform: uppercase;
+                  color: var(--ink3);
+                  margin-bottom: 12px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span>AI Generated Copy</span>
+                <span
+                  id="model-badge"
+                  style="
+                    background: var(--orange-light);
+                    color: var(--orange);
+                    padding: 3px 8px;
+                    border-radius: 99px;
+                    font-size: 9px;
+                    border: 1px solid rgba(232, 93, 4, 0.2);
+                  "
+                  >LLAMA 3</span
+                >
+              </div>
+              <div class="copy-variants" id="copy-output"></div>
+            </div>
+            <div class="loading-box" id="copy-loading">
+              <div class="spinner">⚡</div>
+              <div class="loading-text" id="loading-text">
+                AI is crafting your copy...
+              </div>
+              <div class="loading-model" id="loading-model"></div>
+            </div>
+            <div class="error-box" id="copy-error">
+              <div class="error-title">❌ API Error</div>
+              <div class="error-msg" id="error-msg"></div>
+              <div class="error-hint">
+                Check your API key and try again. Make sure you copied the full
+                key without spaces.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BUDGET ══ -->
+      <div class="page" id="page-budget">
+        <div class="page-head">
+          <div class="page-title">Ad Budget <span>Planner</span></div>
+          <div class="page-desc">
+            Allocate your marketing budget across channels for maximum ROI.
+          </div>
+        </div>
+        <div class="g2">
+          <div>
+            <div class="card" style="margin-bottom: 16px">
+              <div class="card-label">Budget & Goals</div>
+              <div class="field">
+                <label>Total Monthly Budget</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="b-budget" value="10000" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Revenue Goal</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="b-goal" value="50000" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Average Order Value</label>
+                <div class="iw hp">
+                  <span class="ip">$</span
+                  ><input type="number" id="b-aov" value="200" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Target ROAS</label>
+                <div class="iw hs">
+                  <input type="number" id="b-roas" value="4" step="0.1" /><span
+                    class="is"
+                    >x</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-label">Channel Mix</div>
+              <div class="field">
+                <label
+                  >Facebook/Instagram
+                  <span class="fv" id="b-fb-lbl">40%</span></label
+                ><input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="40"
+                  id="b-fb"
+                  oninput="document.getElementById('b-fb-lbl').textContent=this.value+'%'"
+                />
+                <div class="slider-row"><span>0%</span><span>100%</span></div>
+              </div>
+              <div class="field">
+                <label
+                  >Google Ads
+                  <span class="fv" id="b-google-lbl">30%</span></label
+                ><input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="30"
+                  id="b-google"
+                  oninput="document.getElementById('b-google-lbl').textContent=this.value+'%'"
+                />
+                <div class="slider-row"><span>0%</span><span>100%</span></div>
+              </div>
+              <div class="field">
+                <label
+                  >TikTok Ads
+                  <span class="fv" id="b-tiktok-lbl">20%</span></label
+                ><input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="20"
+                  id="b-tiktok"
+                  oninput="document.getElementById('b-tiktok-lbl').textContent=this.value+'%'"
+                />
+                <div class="slider-row"><span>0%</span><span>100%</span></div>
+              </div>
+              <div class="field">
+                <label
+                  >Email/Other
+                  <span class="fv" id="b-email-lbl">10%</span></label
+                ><input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="10"
+                  id="b-email"
+                  oninput="document.getElementById('b-email-lbl').textContent=this.value+'%'"
+                />
+                <div class="slider-row"><span>0%</span><span>100%</span></div>
+              </div>
+              <button class="btn" onclick="calcBudget()">
+                💰 Plan My Budget
+              </button>
+            </div>
+          </div>
+          <div class="results" id="budget-results">
+            <div class="hero">
+              <div class="hero-label">Sales Needed to Hit Goal</div>
+              <div class="hero-value" id="b-sales">250</div>
+              <div class="hero-sub" id="b-sales-sub">
+                conversions at $200 AOV
+              </div>
+            </div>
+            <div class="g2" style="gap: 12px; margin-bottom: 14px">
+              <div class="metric t-orange">
+                <div class="m-label">Daily Budget</div>
+                <div class="m-value orange" id="b-daily">$0</div>
+              </div>
+              <div class="metric t-green">
+                <div class="m-label">Projected Revenue</div>
+                <div class="m-value green" id="b-proj">$0</div>
+              </div>
+              <div class="metric t-blue">
+                <div class="m-label">Break-even Sales</div>
+                <div class="m-value blue" id="b-be">0</div>
+              </div>
+              <div class="metric t-yellow">
+                <div class="m-label">Max CPA Allowed</div>
+                <div class="m-value yellow" id="b-cpa">$0</div>
+              </div>
+            </div>
+            <div class="insight">
+              <span class="insight-icon">💡</span><span id="b-insight"></span>
+            </div>
+            <div class="table-wrap">
+              <div class="t-head c4">
+                <span>Channel</span><span>Share</span><span>Budget</span
+                ><span>Est. Revenue</span>
+              </div>
+              <div id="b-table"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const fmt = (n) => '$' + Math.round(n).toLocaleString();
+      const fmtK = (n) =>
+        n >= 1000 ? '$' + (n / 1000).toFixed(1) + 'K' : '$' + Math.round(n);
+
+      // ── TABS ──
+      function showTab(id, el) {
+        document
+          .querySelectorAll('.page')
+          .forEach((p) => p.classList.remove('active'));
+        document
+          .querySelectorAll('.tab')
+          .forEach((t) => t.classList.remove('active'));
+        document.getElementById('page-' + id).classList.add('active');
+        el.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ── ROI ──
+      function calcROI() {
+        const spend = +document.getElementById('roi-spend').value;
+        const rev = +document.getElementById('roi-revenue').value;
+        const cogs = +document.getElementById('roi-cogs').value;
+        const exp = +document.getElementById('roi-expenses').value;
+        const imp = +document.getElementById('roi-impressions').value;
+        const clicks = +document.getElementById('roi-clicks').value;
+        const conv = +document.getElementById('roi-conversions').value;
+        const totalCost = spend + cogs + exp;
+        const profit = rev - totalCost;
+        const roas = (rev / spend).toFixed(2);
+        const roi = ((profit / totalCost) * 100).toFixed(1);
+        const cpc = (spend / clicks).toFixed(2);
+        const cpa = (spend / conv).toFixed(2);
+        const ctr = ((clicks / imp) * 100).toFixed(2);
+        const cvr = ((conv / clicks) * 100).toFixed(2);
+        const spct = Math.round((spend / rev) * 100);
+        document.getElementById('roi-roas').textContent = roas + 'x';
+        document.getElementById('roi-roi').textContent = roi + '%';
+        document.getElementById('roi-profit-sub').textContent =
+          fmt(profit) + ' profit';
+        document.getElementById('roi-profit').textContent = fmt(profit);
+        document.getElementById('roi-profit').className =
+          'm-value ' + (profit > 0 ? 'green' : 'red');
+        document.getElementById('roi-cpc').textContent = '$' + cpc;
+        document.getElementById('roi-cpa').textContent = '$' + cpa;
+        document.getElementById('roi-ctr').textContent = ctr + '%';
+        document.getElementById('roi-cvr').textContent = cvr + '%';
+        document.getElementById('roi-spct').textContent = spct + '%';
+        document.getElementById('roi-bar').style.width =
+          Math.min(spct, 100) + '%';
+        let vClass, vText, insight;
+        if (roas >= 4) {
+          vClass = 'good';
+          vText = '🚀 Excellent! Scale this campaign now.';
+          insight = `ROAS of ${roas}x is outstanding. For every $1 spent you earn $${roas}. Consider increasing budget 20-50% to scale profitably.`;
+        } else if (roas >= 2) {
+          vClass = 'good';
+          vText = '✅ Profitable — optimize before scaling.';
+          insight = `ROAS of ${roas}x is solid. Improve CTR (${ctr}%) and conversion rate (${cvr}%) to push toward 4x+ ROAS before scaling budget.`;
+        } else if (roas >= 1) {
+          vClass = 'warn';
+          vText = '⚠️ Break-even — needs optimization.';
+          insight = `ROAS of ${roas}x barely covers costs. Improve your landing page or reduce CPC through better audience targeting.`;
+        } else {
+          vClass = 'bad';
+          vText = '❌ Losing money — pause and fix first.';
+          insight = `ROAS of ${roas}x means you\'re losing money on every sale. Audit targeting, creative, and landing page before spending more.`;
+        }
+        document.getElementById(
+          'roi-verdict'
+        ).innerHTML = `<div class="verdict ${vClass}"><span class="verdict-icon">${
+          vText.split(' ')[0]
+        }</span><span>${vText.substring(vText.indexOf(' ') + 1)}</span></div>`;
+        document.getElementById('roi-insight').textContent = insight;
+        document.getElementById('roi-results').classList.add('show');
+      }
+
+      // ── FUNNEL ──
+      function calcFunnel() {
+        const stages = [
+          {
+            name: 'Impressions',
+            val: +document.getElementById('f-impressions').value,
+            color: '#e85d04',
+          },
+          {
+            name: 'Visits',
+            val: +document.getElementById('f-visits').value,
+            color: '#f48c06',
+          },
+          {
+            name: 'Leads',
+            val: +document.getElementById('f-leads').value,
+            color: '#1d4ed8',
+          },
+          {
+            name: 'Prospects',
+            val: +document.getElementById('f-prospects').value,
+            color: '#2d6a4f',
+          },
+          {
+            name: 'Customers',
+            val: +document.getElementById('f-customers').value,
+            color: '#06d6a0',
+          },
+        ];
+        const aov = +document.getElementById('f-aov').value;
+        const maxVal = stages[0].val;
+        const customers = stages[4].val;
+        const revenue = customers * aov;
+        const overall = ((customers / stages[0].val) * 100).toFixed(3);
+        document.getElementById('f-cvr').textContent = overall + '%';
+        document.getElementById('f-revenue').textContent = fmtK(revenue);
+        document.getElementById('f-lost').textContent = fmtK(
+          stages[0].val * 0.005 * aov - revenue
+        );
+        let bigDrop = 0,
+          bigStage = '';
+        for (let i = 1; i < stages.length; i++) {
+          const d =
+            ((stages[i - 1].val - stages[i].val) / stages[i - 1].val) * 100;
+          if (d > bigDrop) {
+            bigDrop = d;
+            bigStage = stages[i - 1].name + '→' + stages[i].name;
+          }
+        }
+        document.getElementById('f-drop').textContent = bigStage;
+        document.getElementById('funnel-viz').innerHTML = stages
+          .map((s) => {
+            const w = Math.round((s.val / maxVal) * 100);
+            return `<div class="f-stage"><div class="f-name">${
+              s.name
+            }</div><div class="f-bar-wrap"><div class="f-bar" style="width:${w}%;background:${
+              s.color
+            };"><span>${w}%</span></div></div><div class="f-count">${s.val.toLocaleString()}</div></div>`;
+          })
+          .join('');
+        document.getElementById('f-table').innerHTML = stages
+          .map((s, i) => {
+            const prev = i > 0 ? stages[i - 1].val : s.val;
+            const drop =
+              i > 0 ? (((prev - s.val) / prev) * 100).toFixed(1) + '%' : '—';
+            const conv =
+              i > 0 ? ((s.val / stages[0].val) * 100).toFixed(2) + '%' : '100%';
+            const d = i > 0 ? ((prev - s.val) / prev) * 100 : 0;
+            const status =
+              d > 70
+                ? '🔴 Critical'
+                : d > 40
+                ? '🟡 High'
+                : d > 20
+                ? '🟢 Normal'
+                : '🟢 Good';
+            return `<div class="t-row c5"><span>${
+              s.name
+            }</span><span>${s.val.toLocaleString()}</span><span>${drop}</span><span>${conv}</span><span>${status}</span></div>`;
+          })
+          .join('');
+        document.getElementById(
+          'f-insight'
+        ).textContent = `Biggest drop is at ${bigStage} (${bigDrop.toFixed(
+          0
+        )}% lost). Fixing this stage could dramatically increase your revenue. A/B test your ${
+          bigStage.split('→')[1]?.toLowerCase() || 'page'
+        } immediately.`;
+        document.getElementById('funnel-results').classList.add('show');
+      }
+
+      // ── AI PROVIDER CONFIG ──
+      const providers = {
+        groq: {
+          url: 'https://api.groq.com/openai/v1/chat/completions',
+          models: [
+            { v: 'llama-3.3-70b-versatile', l: 'Llama 3.3 70B — Best' },
+            { v: 'mixtral-8x7b-32768', l: 'Mixtral 8x7B' },
+            { v: 'llama-3.1-8b-instant', l: 'Llama 3.1 8B — Fastest' },
+          ],
+          hint: 'Get free key at console.groq.com',
+          link: 'https://console.groq.com',
+          badge: 'LLAMA 3 · GROQ',
+        },
+        openrouter: {
+          url: 'https://openrouter.ai/api/v1/chat/completions',
+          models: [
+            {
+              v: 'meta-llama/llama-3.1-8b-instruct:free',
+              l: 'Llama 3.1 8B (Free)',
+            },
+            { v: 'mistralai/mistral-7b-instruct:free', l: 'Mistral 7B (Free)' },
+            { v: 'google/gemma-2-9b-it:free', l: 'Gemma 2 9B (Free)' },
+          ],
+          hint: 'Get free key at openrouter.ai/keys',
+          link: 'https://openrouter.ai/keys',
+          badge: 'OPENROUTER',
+        },
+        huggingface: {
+          url: '',
+          models: [
+            {
+              v: 'mistralai/Mistral-7B-Instruct-v0.3',
+              l: 'Mistral 7B Instruct',
+            },
+            { v: 'HuggingFaceH4/zephyr-7b-beta', l: 'Zephyr 7B Beta' },
+            { v: 'tiiuae/falcon-7b-instruct', l: 'Falcon 7B' },
+          ],
+          hint: 'Get free token at huggingface.co/settings/tokens',
+          link: 'https://huggingface.co/settings/tokens',
+          badge: 'HUGGING FACE',
+        },
+      };
+
+      function updateProvider() {
+        const p = providers[document.getElementById('ai-provider').value];
+        const ms = document.getElementById('ai-model');
+        ms.innerHTML = p.models
+          .map((m) => `<option value="${m.v}">${m.l}</option>`)
+          .join('');
+        document.getElementById('key-hint').textContent = p.hint;
+        document.getElementById('primary-link').href = p.link;
+        document.getElementById('model-hint').textContent = p.models[0].v
+          .split('/')
+          .pop();
+      }
+      updateProvider();
+
+      async function generateCopy() {
+        const provider = document.getElementById('ai-provider').value;
+        const model = document.getElementById('ai-model').value;
+        const apiKey = document.getElementById('api-key').value.trim();
+        if (!apiKey) {
+          showError(
+            'Please enter your free API key first! Click the orange button above to get one.'
+          );
+          return;
+        }
+        const product =
+          document.getElementById('copy-product').value || 'Product';
+        const audience =
+          document.getElementById('copy-audience').value || 'general audience';
+        const benefit =
+          document.getElementById('copy-benefit').value || 'great results';
+        const offer = document.getElementById('copy-offer').value || 'Shop now';
+        const tone = document.getElementById('copy-tone').value;
+        const platform = document.getElementById('copy-platform').value;
+        const count = document.getElementById('copy-count').value;
+        document.getElementById('copy-results').style.display = 'none';
+        document.getElementById('copy-error').style.display = 'none';
+        document.getElementById('copy-loading').style.display = 'block';
+        document.getElementById('loading-text').textContent =
+          'AI is crafting your ad copy...';
+        document.getElementById('loading-model').textContent =
+          'Using: ' + model.split('/').pop();
+        document.getElementById('copy-btn').disabled = true;
+        document.getElementById('copy-btn').textContent = '⏳ Generating...';
+        const prompt = `You are an expert direct-response copywriter specializing in digital advertising.\n\nGenerate ${count} unique, high-converting ad copy variations:\n\nProduct: ${product}\nAudience: ${audience}\nKey Benefit: ${benefit}\nOffer/CTA: ${offer}\nTone: ${tone}\nPlatform: ${platform}\n\nMake each variation distinctly different. Use proven copywriting techniques. Sound human, not robotic.\n\nFormat EXACTLY like:\nVARIATION 1:\n[copy]\n\nVARIATION 2:\n[copy]`;
+        try {
+          let response,
+            text = '';
+          if (provider === 'huggingface') {
+            response = await fetch(
+              `https://api-inference.huggingface.co/models/${model}`,
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${apiKey}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  inputs: prompt,
+                  parameters: {
+                    max_new_tokens: 800,
+                    temperature: 0.8,
+                    return_full_text: false,
+                  },
+                }),
+              }
+            );
+            if (!response.ok)
+              throw new Error(`HTTP ${response.status} — Check your API key`);
+            const d = await response.json();
+            text = Array.isArray(d)
+              ? d[0]?.generated_text || ''
+              : d?.generated_text || '';
+          } else {
+            const headers = {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${apiKey}`,
+            };
+            if (provider === 'openrouter') {
+              headers['HTTP-Referer'] = 'https://admetrics-pro.vercel.app';
+              headers['X-Title'] = 'AdMetrics Pro';
+            }
+            response = await fetch(providers[provider].url, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                model,
+                messages: [{ role: 'user', content: prompt }],
+                max_tokens: 1000,
+                temperature: 0.8,
+              }),
+            });
+            if (!response.ok) {
+              const e = await response.json().catch(() => ({}));
+              throw new Error(e?.error?.message || `HTTP ${response.status}`);
+            }
+            const d = await response.json();
+            text = d?.choices?.[0]?.message?.content || '';
+          }
+          if (!text)
+            throw new Error('No response from AI. Try a different model.');
+          const parts = text.split(/VARIATION \d+:/i).filter((p) => p.trim());
+          const vars =
+            parts.length > 0 ? parts.map((p) => p.trim()) : [text.trim()];
+          window._cvars = vars;
+          document.getElementById('model-badge').textContent =
+            providers[provider].badge;
+          document.getElementById('copy-output').innerHTML = vars
+            .map(
+              (v, i) => `
+      <div class="copy-variant">
+        <div class="cv-label">
+          <span>Variation ${String.fromCharCode(65 + i)}</span>
+          <span style="font-size:9px;color:var(--ink3);">${platform
+            .split('(')[0]
+            .trim()
+            .toUpperCase()
+            .substring(0, 15)}</span>
+        </div>
+        <div class="cv-text">${v.replace(/\n/g, '<br>')}</div>
+        <button class="cv-copy" onclick="copyVar(this,${i})">📋 Copy</button>
+      </div>`
+            )
+            .join('');
+          document.getElementById('copy-loading').style.display = 'none';
+          document.getElementById('copy-results').style.display = 'block';
+        } catch (e) {
+          showError(e.message);
+        } finally {
+          document.getElementById('copy-btn').disabled = false;
+          document.getElementById('copy-btn').textContent =
+            '⚡ Generate with AI';
+        }
+      }
+
+      function showError(msg) {
+        document.getElementById('copy-loading').style.display = 'none';
+        document.getElementById('copy-error').style.display = 'block';
+        document.getElementById('error-msg').textContent = msg;
+        document.getElementById('copy-btn').disabled = false;
+        document.getElementById('copy-btn').textContent = '⚡ Generate with AI';
+      }
+      function copyVar(btn, i) {
+        navigator.clipboard.writeText(window._cvars?.[i] || '');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => (btn.textContent = '📋 Copy'), 2000);
+      }
+
+      // ── BUDGET ──
+      const chROAS = { fb: 3.5, google: 4.2, tiktok: 2.8, email: 5.0 };
+      const chNames = {
+        fb: 'Facebook/IG',
+        google: 'Google Ads',
+        tiktok: 'TikTok Ads',
+        email: 'Email/Other',
+      };
+      function calcBudget() {
+        const budget = +document.getElementById('b-budget').value;
+        const goal = +document.getElementById('b-goal').value;
+        const aov = +document.getElementById('b-aov').value;
+        const roas = +document.getElementById('b-roas').value;
+        const channels = ['fb', 'google', 'tiktok', 'email'];
+        const allocs = {};
+        let total = 0;
+        channels.forEach((c) => {
+          allocs[c] = +document.getElementById('b-' + c).value;
+          total += allocs[c];
+        });
+        const sales = Math.ceil(goal / aov);
+        const proj = budget * roas;
+        const be = Math.ceil(budget / aov);
+        const maxCpa = (aov / roas).toFixed(0);
+        document.getElementById('b-sales').textContent = sales.toLocaleString();
+        document.getElementById(
+          'b-sales-sub'
+        ).textContent = `conversions at ${fmt(aov)} AOV`;
+        document.getElementById('b-daily').textContent = fmt(budget / 30);
+        document.getElementById('b-proj').textContent = fmt(proj);
+        document.getElementById('b-be').textContent = be.toLocaleString();
+        document.getElementById('b-cpa').textContent = '$' + maxCpa;
+        const best = channels.reduce((a, b) => (chROAS[a] > chROAS[b] ? a : b));
+        document.getElementById('b-insight').textContent = `${
+          chNames[best]
+        } has the highest ROAS (${
+          chROAS[best]
+        }x) based on industry averages. At ${roas}x ROAS your projected revenue is ${fmt(
+          proj
+        )} on a ${fmt(budget)} budget.`;
+        document.getElementById('b-table').innerHTML = channels
+          .map((c) => {
+            const share = total > 0 ? allocs[c] / total : 0;
+            const cb = budget * share;
+            return `<div class="t-row c4"><span>${
+              chNames[c]
+            }</span><span>${Math.round(share * 100)}%</span><span>${fmt(
+              cb
+            )}</span><span>${fmt(cb * chROAS[c])}</span></div>`;
+          })
+          .join('');
+        document.getElementById('budget-results').classList.add('show');
+      }
+
+      function toggleKey(btn) {
+        const inp = document.getElementById('api-key');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+      }
+
+      // Auto-run ROI on load
+      window.onload = calcROI;
+    </script>
+  </body>
+</html>
